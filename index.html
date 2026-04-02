@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أوجد موقفك | Found My Park</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root { --primary: #3b82f6; --bg: #0f172a; --card: #1e293b; --text: #f8fafc; --danger: #ef4444; --success: #10b981; }
+        body { font-family: 'Cairo', sans-serif; background-color: var(--bg); color: var(--text); margin: 0; display: flex; justify-content: center; min-height: 100vh; }
+        .mobile-frame { width: 100%; max-width: 400px; background: var(--card); min-height: 100vh; position: relative; box-shadow: 0 0 50px rgba(0,0,0,0.5); overflow-y: auto; padding-bottom: 80px; }
+        .header { background: linear-gradient(135deg, var(--primary), #1d4ed8); padding: 30px 20px; text-align: center; border-radius: 0 0 30px 30px; }
+        .content { padding: 20px; }
+        .card { background: #334155; border-radius: 20px; padding: 15px; margin-bottom: 15px; border: 1px solid #475569; transition: 0.3s; cursor: pointer; }
+        .card:active { transform: scale(0.95); }
+        .btn { background: var(--primary); color: white; border: none; width: 100%; padding: 15px; border-radius: 15px; font-size: 18px; font-weight: bold; cursor: pointer; margin-top: 10px; box-shadow: 0 4px 15px rgba(59, 130, 246, 0.4); }
+        input { width: 100%; padding: 15px; margin: 10px 0; border-radius: 12px; border: 1px solid #334155; background: #0f172a; color: white; box-sizing: border-box; font-family: 'Cairo'; }
+        .nav-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 20px; }
+        .nav-item { background: #334155; border-radius: 20px; padding: 20px; text-align: center; border: 1px solid #475569; }
+        .nav-item i { font-size: 30px; display: block; margin-bottom: 10px; }
+        .price { font-weight: bold; color: var(--success); }
+        .violation-card { border-right: 5px solid var(--danger); }
+        .date { font-size: 12px; color: #94a3b8; }
+        .footer-nav { position: absolute; bottom: 0; width: 100%; background: var(--card); padding: 15px 0; display: flex; justify-content: space-around; border-top: 1px solid #334155; }
+    </style>
+</head>
+<body>
+
+<div class="mobile-frame" id="app">
+    <div id="login-page">
+        <div class="header">
+            <h1 style="margin:0; font-size: 40px;">🅿️</h1>
+            <h2 style="margin:10px 0 0 0;">أوجد موقفك</h2>
+            <p style="opacity: 0.8;">الجيل القادم من المواقف الذكية</p>
+        </div>
+        <div class="content">
+            <div style="margin-bottom: 20px;">
+                <label>اسم المستخدم</label>
+                <input type="text" id="username" placeholder="مثال: رغد">
+            </div>
+            <div style="margin-bottom: 20px;">
+                <label>كلمة المرور</label>
+                <input type="password" placeholder="••••••••">
+            </div>
+            <button class="btn" onclick="goToDash()">تسجيل الدخول</button>
+            <p style="text-align: center; color: #64748b; font-size: 14px; margin-top: 20px;">مشروع تخرج الطالبة رغد © 2026</p>
+        </div>
+    </div>
+</div>
+
+<script>
+    function goToDash() {
+        const name = document.getElementById('username').value || "رغد";
+        document.getElementById('app').innerHTML = `
+            <div class="header">
+                <h3>أهلاً بك، ${name} 👋</h3>
+                <p>الخميس، 02 أبريل 2026</p>
+            </div>
+            <div class="content">
+                <div class="nav-grid">
+                    <div class="nav-item" onclick="showBooking()">📍<br>حجز موقف</div>
+                    <div class="nav-item" onclick="showServices()">🧼<br>خدمات غسيل</div>
+                    <div class="nav-item" onclick="showBills()">🧾<br>الفواتير</div>
+                    <div class="nav-item" onclick="showViolations()">📄<br>المخالفات</div>
+                </div>
+                <div class="card" style="margin-top: 25px; border-right: 5px solid var(--primary);">
+                    <h4 style="margin:0">آخر حجز</h4>
+                    <p style="margin:5px 0; font-size:14px;">بوابة الشمال - موقف رقم A-12</p>
+                </div>
+            </div>
+            <div class="footer-nav">
+                <span>🏠</span><span>🔔</span><span>👤</span><span>⚙️</span>
+            </div>
+        `;
+    }
+
+    function showBooking() {
+        document.getElementById('app').innerHTML = `
+            <div class="header"><h3>📍 اختر بوابة الدخول</h3></div>
+            <div class="content">
+                <div class="card" onclick="alert('تم الحجز')">
+                    <div style="display:flex; justify-content:space-between">
+                        <span>بوابة الشمال (الرئيسية)</span>
+                        <span class="price">150 ريال</span>
+                    </div>
+                    <small>متاح: 12 موقف</small>
+                </div>
+                <div class="card" onclick="alert('تم الحجز')">
+                    <div style="display:flex; justify-content:space-between">
+                        <span>بوابة الجنوب (VIP)</span>
+                        <span class="price">300 ريال</span>
+                    </div>
+                    <small>متاح: 5 مواقف</small>
+                </div>
+                <div class="card" onclick="alert('تم الحجز')">
+                    <div style="display:flex; justify-content:space-between">
+                        <span>بوابة الشرق</span>
+                        <span class="price">100 ريال</span>
+                    </div>
+                    <small>متاح: 20 موقف</small>
+                </div>
+                <button class="btn" style="background:#64748b" onclick="goToDash()">رجوع</button>
+            </div>
+        `;
+    }
+
+    function showServices() {
+        document.getElementById('app').innerHTML = `
+            <div class="header"><h3>🧼 خدمات العناية بالسيارة</h3></div>
+            <div class="content">
+                <div class="card" onclick="alert('تم الإضافة')">
+                    <div style="display:flex; justify-content:space-between">
+                        <span>غسيل خارجي نانو</span>
+                        <span class="price">45 ريال</span>
+                    </div>
+                </div>
+                <div class="card" onclick="alert('تم الإضافة')">
+                    <div style="display:flex; justify-content:space-between">
+                        <span>تلميع داخلي وإزالة روائح</span>
+                        <span class="price">85 ريال</span>
+                    </div>
+                </div>
+                <button class="btn" style="background:#64748b" onclick="goToDash()">رجوع</button>
+            </div>
+        `;
+    }
+
+    function showViolations() {
+        document.getElementById('app').innerHTML = `
+            <div class="header"><h3>📄 المخالفات المسجلة</h3></div>
+            <div class="content">
+                <div class="card violation-card">
+                    <div style="display:flex; justify-content:space-between">
+                        <span>وقوف خاطئ (بوابة 1)</span>
+                        <span style="color:var(--danger); font-weight:bold;">150 ريال</span>
+                    </div>
+                    <div class="date">التاريخ: 2026-03-25 | 09:30 AM</div>
+                </div>
+                <div class="card violation-card">
+                    <div style="display:flex; justify-content:space-between">
+                        <span>عرقلة سير (موقف 4)</span>
+                        <span style="color:var(--danger); font-weight:bold;">300 ريال</span>
+                    </div>
+                    <div class="date">التاريخ: 2026-03-30 | 11:45 PM</div>
+                </div>
+                <button class="btn" onclick="alert('سيتم تحويلك لبوابة الدفع')">سداد جميع المخالفات</button>
+                <button class="btn" style="background:#64748b" onclick="goToDash()">رجوع</button>
+            </div>
+        `;
+    }
+
+    function showBills() {
+        document.getElementById('app').innerHTML = `
+            <div class="header"><h3>🧾 الفواتير والمدفوعات</h3></div>
+            <div class="content">
+                <div class="card">
+                    <div style="display:flex; justify-content:space-between">
+                        <span>فاتورة حجز (بوابة الشمال)</span>
+                        <span class="price">150 ريال</span>
+                    </div>
+                    <div class="date">تم الدفع | 02-04-2026</div>
+                </div>
+                <p style="text-align:center; color:#64748b">لا توجد فواتير معلقة</p>
+                <button class="btn" style="background:#64748b" onclick="goToDash()">رجوع</button>
+            </div>
+        `;
+    }
+</script>
+
+</body>
+</html>
